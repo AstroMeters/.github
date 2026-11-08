@@ -62,3 +62,5 @@
   items:
     - name: AMASCHR02 heating ring
       link: /docs/components/AMASCHR02/
+    - name: AMRPI4HAT01 carrier board
+      link: /docs/components/AMRPI4HAT01/
