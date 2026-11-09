@@ -15,7 +15,7 @@ hero_image: '/images/products/AMASC01/amasc01_hero.webp'
 
 The AMASC01 is a robust AllSky camera designed for continuous sky monitoring in astronomical and environmental applications. It combines high-sensitivity imaging with integrated environmental sensors and weather-resistant construction.
 
-<img width="600" alt="AMASC01 all-sky camera installed outdoors" src="/images/products/AMASC01/amasc01_product_main.webp" />
+<img width="600" alt="Three AMASC01 all-sky cameras with heated dome and product label" src="/images/products/AMASC01/amasc01_batch.webp" />
 
 ## Overview
 

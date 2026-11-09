@@ -52,11 +52,19 @@ buttons:
 
 The **AMASC01** is an AllSky camera designed for continuous sky monitoring in astronomical and environmental applications. It integrates the [Sony IMX477](https://www.sony-semicon.com/files/62/pdf/p-13_IMX477-AACK_Flyer.pdf) image sensor with a 180° fisheye lens, providing high sensitivity required for night-sky imaging and long-term observation.
 
+<p align="center">
+  <img alt="Three AMASC01 all-sky cameras with heated dome and product label" src="/images/products/AMASC01/amasc01_batch.webp" width="70%">
+  <br>
+  <em>AMASC01 AllSky cameras, revision D.</em>
+</p>
+
 ## Applications
 
 - **Astronomy and astrophotography** – continuous all-sky monitoring, timelapses of the whole night and Milky Way imaging from your observatory.
 - **Meteor and bolide detection** – every frame is stored with an accurate timestamp, so fireballs and meteor showers are caught and can be analysed or shared with networks.
 - **Cloud cover and observing conditions** – decide at a glance whether to open the roof, or feed the data into observatory automation together with [AMSKY02](/products/AMSKY02/).
+- **Nowcasting** – short-term (minutes to hours) prediction of cloud cover and sky conditions from frame sequences, useful for observatory scheduling and weather services.
+- **PV production forecasting** – cloud movement and sun-obscuration estimates feeding short-term photovoltaic power prediction for solar plants and grid operators.
 - **Remote and robotic observatories** – single PoE+ cable, RTC and unattended operation make it suitable for sites without a reliable internet connection.
 - **Atmospheric phenomena** – aurora, airglow, noctilucent clouds, halo phenomena and lightning, with the sensor data to correlate them.
 - **Education and outreach** – live sky view for schools, public observatories and planetariums.
