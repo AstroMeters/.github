@@ -80,3 +80,9 @@ The following video shows real-time data from the AMSKY02 sensor as cloud covera
  * **Remote telescope operations** – reliable weather monitoring for unattended observing sessions
  * **SCADA/BMS integration** – RS485 connectivity for building automation and facility management systems
  * **Research and development** – detailed sky temperature mapping data for atmospheric and meteorological studies
+
+## Customization
+
+Need a modified version of AMSKY02? Whether it is **firmware/software**, **hardware**, or **sensor parameters** (e.g. field of view, interface, mounting, or communication protocol), we are happy to adapt it to your needs. Since the design, development, and manufacturing are all done in-house, such modifications can be made quickly and easily.
+
+If you are interested, please [contact us](/about/#custom-development-and-contact).
