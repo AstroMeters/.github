@@ -1,8 +1,8 @@
 ---
 layout: page
-title: AMASC01 indi-allsky
-subtitle: 'AMASC01: indi-allsky'
-description: 'AMASC01 indi-allsky support – alternative all-sky software option with a different workflow and full camera compatibility.'
+title: AMASC01 with indi-allsky Software
+subtitle: 'Alternative software for the AMASC01 camera'
+description: 'indi-allsky as alternative software for the AMASC01 all-sky camera: when to use it and how it differs from Caelum.'
 keywords: 'AMASC01 indi-allsky, AMASC01 software, all-sky camera software, INDI allsky, all-sky imaging'
 menubar: docs_menu
 show_sidebar: false

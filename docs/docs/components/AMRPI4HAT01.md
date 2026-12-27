@@ -1,7 +1,7 @@
 ---
 layout: page
 title: AMRPI4HAT01 Carrier Board
-subtitle: 'AMRPI4HAT01: Raspberry Pi 4 carrier board of the AMASC01 camera'
+subtitle: 'Raspberry Pi 4 carrier board of the AMASC01 camera'
 description: 'AMRPI4HAT01 carrier board for the AMASC01 AllSky camera – PoE power, dome heater and fan outputs, sensors, real-time clock, status LEDs and connectors.'
 keywords: 'AMRPI4HAT01, AMASC01, Raspberry Pi 4 HAT, PoE HAT, allsky camera carrier board, dome heater output, AMHATLED01, status LEDs, RTC'
 menubar: docs_menu
@@ -17,7 +17,12 @@ network cable (PoE), switches the dome heater and the fans, measures the conditi
 time when the camera has no internet connection. A small second board, AMHATLED01, carries the status LEDs, the
 outside air sensor and the fan.
 
-This page describes revision **AMRPI4HAT01D**.
+This page describes revisions **AMRPI4HAT01D** and **AMRPI4HAT01E**. The AMASC01E camera uses AMRPI4HAT01E.
+
+| Revision | Difference |
+|---|---|
+| AMRPI4HAT01D | – |
+| AMRPI4HAT01E | The status LEDs can be dimmed (GPIO13). The heater output moved to GPIO26 |
 
 ## What the board does
 
@@ -27,18 +32,33 @@ This page describes revision **AMRPI4HAT01D**.
 | **Dome heater and fans** | the thermal control software switches the heater, the body fan and the CPU fan, see [thermal control](/docs/AMASC01/thermal-control/) |
 | **BODY sensor** | temperature, humidity and pressure inside the camera body |
 | **Real-time clock** | the camera keeps the correct time after a power cut, even without network |
-| **Status LEDs** | POWER, NETWORK and STORAGE on the [AMHATLED01](#amhatled01-led-and-sensor-board) board |
+| **Status LEDs** | POWER, NETWORK and STORAGE on the [AMHATLED01](#amhatled01-led-and-sensor-board) board, dimmable on AMRPI4HAT01E |
 | **ENVI sensor** | temperature and humidity of the air entering the camera |
 | **Extra sensor connector** | a place for an additional I²C sensor |
 
 ## Board revision in software
 
-The software has to know the board revision, otherwise the heater and the body fan may be swapped. The revision is
-printed on the board (`AMRPI4HAT01D`) and is set in `/amasc01.env`:
+The software has to know the board revision, because the outputs differ. The revision is printed on the board and is
+set in `/amasc01.env`. For AMASC01E:
 
 ```ini
-BOARD_VARIANT=AMRPI4HAT01D
+BOARD_VARIANT=AMRPI4HAT01E
 ```
+
+For a camera with the revision D board, use `AMRPI4HAT01D`.
+
+<div class="table-container" markdown="1">
+
+| `BOARD_VARIANT` | Heater | Body fan | LED dimming |
+|---|---|---|---|
+| `AMRPI4HAT01A`, `AMRPI4HAT01B`, `AMRPI4HAT01C` | GPIO12 | GPIO13 | no |
+| `AMRPI4HAT01D` | GPIO13 | GPIO12 | no |
+| `AMRPI4HAT01E` | GPIO26 | GPIO12 | GPIO13 |
+
+</div>
+
+With a wrong value on AMRPI4HAT01E, the dome heater stays off and the LEDs are off or flicker.
+AMRPI4HAT01E is supported from AMASC01 software version 1.4.0.
 
 After changing it restart the service:
 
@@ -94,8 +114,8 @@ The STORAGE LED is `/sys/class/leds/sdact`.
 
 #### Dimming
 
-AMHATLED01 can switch off or dim all LEDs, e.g. so that they do not shine at night. This is not implemented yet, so
-the LEDs always run at full brightness.
+On AMRPI4HAT01E, the LEDs can be dimmed or switched off. By default, they are dimmed to 10 % at night (18:00–07:00),
+starting 5 minutes after the camera starts. On AMRPI4HAT01D, the LEDs always run at full brightness.
 
 ### ENVI sensor
 
@@ -167,7 +187,7 @@ The sensor is powered from 5 V, but its I²C lines must work with 3.3 V logic.
 | 4 | I²C SDA |
 | 5 | I²C SCL |
 | 6 | GND |
-| 7 | LED dimming (not connected on AMRPI4HAT01D) |
+| 7 | LED dimming (AMRPI4HAT01E, not connected on AMRPI4HAT01D) |
 | 8 | 12 V for the fan |
 
 ## Technical reference
@@ -179,8 +199,9 @@ The sensor is powered from 5 V, but its I²C lines must work with 3.3 V logic.
 | GPIO2 / GPIO3 | 3 / 5 | I²C bus 1 (SDA / SCL) |
 | GPIO6 | 31 | CPU fan (sysfs GPIO `518`, `CPU_FAN_GPIO`) |
 | GPIO12 | 32 | PWM0 – body fan |
-| GPIO13 | 33 | PWM1 – heater |
+| GPIO13 | 33 | PWM1 – heater on AMRPI4HAT01D, LED dimming on AMRPI4HAT01E |
 | GPIO22 | 15 | STORAGE LED |
+| GPIO26 | 37 | heater on AMRPI4HAT01E |
 | GPIO27 | 13 | NETWORK LED |
 
 ### I²C devices

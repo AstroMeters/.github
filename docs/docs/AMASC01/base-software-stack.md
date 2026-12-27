@@ -1,8 +1,8 @@
 ---
 layout: page
-title: AMASC01 AllskyTeam/allsky Stack
-subtitle: 'AMASC01: AllskyTeam/allsky Stack'
-description: 'AMASC01 base software stack documentation – pre-installed Allsky software, web interface, imaging pipeline, and hardware management integration.'
+title: AMASC01 with AllskyTeam/allsky Software
+subtitle: 'Default software of cameras sold before October 2026'
+description: 'AllskyTeam/allsky software on the AMASC01 all-sky camera sold before October 2026: web interface, imaging pipeline and hardware management.'
 keywords: 'AMASC01 software, AllskyTeam allsky, all-sky camera software, web interface, imaging pipeline, dome heating control, ventilation control'
 menubar: docs_menu
 show_sidebar: false

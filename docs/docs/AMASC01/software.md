@@ -1,8 +1,8 @@
 ---
 layout: page
-title: AMASC01 Software
-subtitle: 'AMASC01: Software'
-description: 'AMASC01 software documentation hub – overview of the software environment, base stack, and advanced capture modes.'
+title: AMASC01 Software Overview
+subtitle: 'Caelum and other software options'
+description: 'Overview of the software for the AMASC01 all-sky camera: Caelum as the default software, AllskyTeam/allsky, indi-allsky and event capture.'
 keywords: 'AMASC01 software, AMASC01 documentation, all-sky camera software, base software stack, circle buffer capture'
 menubar: docs_menu
 show_sidebar: false

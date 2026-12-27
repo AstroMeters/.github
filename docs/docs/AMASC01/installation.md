@@ -121,7 +121,7 @@ Regardless of mounting method:
 1. **Connect Ethernet cable** to camera's RJ45 port
 2. **Connect other end** to a PoE+ switch or PoE+ injector
 3. **Verify PoE power** – ensure switch/injector supports PoE+ (IEEE 802.3at); PoE (802.3af) alone is not sufficient
-4. **Check power indicator** – one LED on the bottom side of the camera will illuminate approximately 3 seconds after power connection
+4. **Check power indicator** – one LED on the bottom side of the camera will illuminate approximately 3 seconds after power connection. On AMASC01E, the LEDs stay off until the software starts
 5. **Camera will boot automatically** when power is applied (takes ~1-2 minutes)
 
 <p align="center">
@@ -140,6 +140,7 @@ Regardless of mounting method:
 1. **Check link LED** on PoE switch/injector (if available)
 2. **Wait for boot** – camera needs time to initialize
 3. **Check camera network activity** – the middle LED indicator shows network port activity. This LED will only illuminate when the camera is fully booted and connected to an active switch or other network device, confirming the camera is communicating over the network
+   - **AMASC01E**: the LEDs stay off until the software starts. They are dimmed at night, by default from 18:00 to 07:00, starting 5 minutes after power-on. Weak LEDs at night do not mean that the camera is off
 4. **Locate camera IP address**:
    - **Default hostname**: `astrometers-allsky` – in home networks, you can try to access the camera directly at `http://astrometers-allsky`
    - Check DHCP server logs

@@ -1,8 +1,8 @@
 ---
 layout: page
-title: Caelum
+title: Caelum – AMASC01 Camera Software
 subtitle: 'All-sky capture software'
-description: 'Caelum – the default AMASC01 software. Open-source headless capture engine for all-sky cameras developed by AstroMeters, with sky-aware auto-exposure, keograms, meteor detection and remote archive upload.'
+description: 'Caelum is the default software of the AMASC01 all-sky camera: automatic exposure, keograms, meteor detection, web interface and upload to an archive.'
 keywords: 'Caelum, AMASC01 software, all-sky camera software, allsky capture engine, Raspberry Pi allsky, sky-aware auto-exposure, keogram, meteor detection, FITS, DNG'
 menubar: docs_menu
 show_sidebar: false

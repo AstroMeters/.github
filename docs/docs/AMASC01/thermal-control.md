@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Thermal Control
+title: AMASC01 Thermal Control
 subtitle: Dome heating, ventilation and environmental monitoring of the AMASC01
 description: 'AMASC01 thermal control – dome heating against dew and frost, body and CPU ventilation, sensors, configuration, CLI, hardware test and troubleshooting.'
 keywords: 'AMASC01 thermal control, dome heating, anti-dew, camera ventilation, dew point, thermal-control-cli, hardware test, AMRPI4HAT01'
@@ -126,7 +126,7 @@ sudo systemctl restart thermal-control
 
 | Variable | Default | Description |
 |---|---|---|
-| `BOARD_VARIANT` | `AMRPI4HAT01A` (example file) | revision of the carrier board, selects the PWM channel mapping – **set it to the revision of your board**, e.g. `AMRPI4HAT01D` |
+| `BOARD_VARIANT` | `AMRPI4HAT01A` (example file) | revision of the carrier board, selects the PWM channel mapping – **set it to the revision of your board**, `AMRPI4HAT01E` in AMASC01E |
 | `TARGET_TEMP` | `20` | DOME target temperature in °C (0–60) |
 | `COOLING_MIN` | `30` | BODY temperature in °C for 0 % fan |
 | `COOLING_MAX` | `70` | BODY temperature in °C for 100 % fan |
@@ -137,11 +137,13 @@ sudo systemctl restart thermal-control
 Example:
 
 ```ini
-BOARD_VARIANT=AMRPI4HAT01D
+BOARD_VARIANT=AMRPI4HAT01E
 TARGET_TEMP=15
 ```
 
-The board revision is printed on the PCB (`AMRPI4HAT01D`). The variant in use is shown on the first line of
+The board revision is printed on the PCB. The value must match it: `AMRPI4HAT01E` in AMASC01E, `AMRPI4HAT01D` in cameras
+with the revision D board. With a wrong value on AMRPI4HAT01E, the dome heater stays off and the LEDs are off or flicker,
+see [board revision in software](/docs/components/AMRPI4HAT01/#board-revision-in-software). The variant in use is shown on the first line of
 `thermal-control-cli status` together with the PWM channels.
 
 Other parameters (sensor buses and addresses, sensor types, PID gains, failsafe values, valid temperature range) are

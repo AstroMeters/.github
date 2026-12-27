@@ -1,7 +1,7 @@
 ---
 layout: page
 title: AMASC01 Circle Buffer Capture
-subtitle: 'AMASC01: Circle Buffer Capture'
+subtitle: 'High-frame-rate recording of fast events'
 description: 'AMASC01 circle buffer capture – high-frame-rate event recording with CircularPiCam, RAM buffering, and multi-source triggers.'
 keywords: 'AMASC01 circle buffer, CircularPiCam, high frame rate capture, pre-trigger recording, global shutter, IMX296, event capture'
 menubar: docs_menu
