@@ -23,6 +23,14 @@
     - name: AMSKY usage
       link: /docs/AMSKY/sw-linux
 
+- label: Rain sensor AMRAIN
+  link: /docs/AMRAIN01/
+  items:
+    - name: AMRAIN01 overview
+      link: /docs/AMRAIN01/
+    - name: Modbus register map
+      link: /docs/AMRAIN01/modbus/
+
 - label: Allsky Camera AMASC01
   link: /docs/AMASC01/
   items:
