@@ -22,7 +22,7 @@ sitemap: false
 <g:availability>{{ m_availability }}</g:availability>
 <g:price>{{ m_price }}</g:price>
 <g:brand>{{ site.merchant.brand | xml_escape }}</g:brand>
-<g:mpn>{{ m_mpn | xml_escape }}</g:mpn>
+{% if m_mpn %}<g:mpn>{{ m_mpn | xml_escape }}</g:mpn>{% endif %}
 {% if m.gtin %}<g:gtin>{{ m.gtin }}</g:gtin>
 {% endif -%}
 <g:identifier_exists>{{ m_idexists }}</g:identifier_exists>

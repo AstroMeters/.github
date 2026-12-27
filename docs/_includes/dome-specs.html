@@ -1,0 +1,43 @@
+{%- comment -%} Specification list and Product structured data from the `specs` list in the front matter. {%- endcomment -%}
+<ul>
+{%- for s in page.specs %}
+<li><strong>{{ s.name }}:</strong> {{ s.value }}</li>
+{%- endfor %}
+</ul>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "@id": "{{ site.url }}{{ page.url }}#product",
+      "name": {{ page.title | prepend: "AstroMeters " | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "url": "{{ site.url }}{{ page.url }}",
+      "image": "{{ site.url }}{{ page.image }}",
+      "category": "All-sky camera dome",
+      "brand": { "@type": "Brand", "name": "AstroMeters" },
+      "additionalProperty": [
+        {%- for s in page.specs %}
+        { "@type": "PropertyValue", "name": {{ s.name | jsonify }}, "value": {{ s.value | jsonify }} }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]{% if page.price %},
+      "offers": {
+        "@type": "Offer",
+        "price": "{{ page.price | remove: 'EUR' | strip }}",
+        "priceCurrency": "EUR",
+        {% if page.merchant.availability == 'in_stock' %}"availability": "https://schema.org/InStock",{% endif %}
+        "url": "{{ site.url }}{{ page.url }}"
+      }{% endif %}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" },
+        { "@type": "ListItem", "position": 2, "name": "Products", "item": "{{ site.url }}/products/" },
+        { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": "{{ site.url }}{{ page.url }}" }
+      ]
+    }
+  ]
+}
+</script>
