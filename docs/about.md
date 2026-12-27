@@ -1,5 +1,5 @@
 ---
-title: About
+title: About AstroMeters
 subtitle: Precision tools for astronomy enthusiasts
 description: 'AstroMeters designs open-source precision hardware for astronomy – focusers, sky sensors, and mount controllers for amateur and professional astronomers.'
 keywords: 'about AstroMeters, astronomy hardware, open source astronomy, telescope accessories, astrophotography tools, sky quality sensor, telescope focuser, mount controller, AMFOC01, AMSKY01, AMUSBMOUNT01'

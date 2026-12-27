@@ -1,7 +1,7 @@
 ---
 layout: page
-title: AMUSBMOUNT01 – EQmod USB-C Converter
-subtitle: 'AMUSBMOUNT01 – EQmod USB-C Converter Documentation'
+title: AMUSBMOUNT01 Documentation
+subtitle: 'EQmod USB-C converter for Skywatcher mounts'
 description: 'AMUSBMOUNT01 EQmod USB-C converter – setup, compatibility, and troubleshooting. Connect Skywatcher mounts (EQ8, EQ6, HEQ5) to Stellarium, KStars, or ASCOM.'
 keywords: 'AMUSBMOUNT01, EQmod converter, USB-C mount controller, Skywatcher mount control, telescope automation, EQ8 controller, EQ6 automation, HEQ5 control, Stellarium mount control, KStars INDI, ASCOM driver'
 menubar: docs_menu
@@ -9,7 +9,7 @@ show_sidebar: false
 toc: false
 ---
 
-**AMUSBMOUNT01** – an innovative USB-C to RJ45 converter designed to unlock the full potential of your Skywatcher mount. Here you will find setup guides, compatibility information, usage tips, troubleshooting, and details about recommended accessories.
+**AMUSBMOUNT01** – an innovative USB-C to RJ45 converter designed to unlock the full potential of your Skywatcher mount. Here you will find setup guides, compatibility information, usage tips, troubleshooting, and details about recommended accessories. The price and ordering are on the [AMUSBMOUNT product page](/products/USBMOUNT01/).
 
 ## Overview
 

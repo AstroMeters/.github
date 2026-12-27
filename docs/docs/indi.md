@@ -1,8 +1,8 @@
 ---
 
 layout: page
-title: INDI Drivers
-subtitle: 'Drivers for AMSKY and AMFOC01 devices'
+title: INDI Drivers for AMSKY and AMFOC01
+subtitle: 'Installation and use with KStars/Ekos'
 description: 'Installation and usage guide for AstroMeters INDI drivers – AMSKY01/AMSKY02 sky sensors and AMFOC01 focuser integration with KStars/Ekos.'
 keywords: 'INDI drivers, AMSKY01, AMSKY02, AMFOC01, Astrometers, sky quality meter, cloud detection, focuser, KStars, Ekos, astronomy automation'
 menubar: docs_menu

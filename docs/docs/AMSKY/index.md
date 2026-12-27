@@ -1,7 +1,7 @@
 ---
 layout: page
-title: AMSKY02 – Sky Quality and Cloud Sensor
-subtitle: 'AMSKY02: Dual-sensor sky quality and cloud sensor'
+title: AMSKY02 Sky Sensor Documentation
+subtitle: 'Setup, interfaces and specifications'
 description: 'AMSKY02 sky sensor documentation – setup, operation, and specifications. Dual sky brightness (SQM), cloud detection, temperature and humidity monitoring.'
 keywords: 'AMSKY sensor, AMSKY01, AMSKY02, sky quality meter, cloud detection sensor, USB-C weather sensor, astronomical weather station, RS-485 sensor, SQM, sky monitoring, environmental sensor, observatory automation'
 menubar: docs_menu
@@ -14,6 +14,8 @@ redirect_from:
 ---
 
 # AMSKY02 – Sky Quality and Cloud Sensor
+
+This is the documentation of the AMSKY02 sensor. The price and ordering are on the [AMSKY02 product page](/products/AMSKY02/).
 
 The AMSKY02 is a compact, weatherproof sky sensor designed for astronomical and environmental applications. It combines multiple sensors in one unit:
 

@@ -1,7 +1,7 @@
 ---
 layout: page
-title: AMFOC01 – Precision Focuser
-subtitle: 'AMFOC01: Advanced focuser for astronomy telescopes'
+title: AMFOC01 Focuser Documentation
+subtitle: 'Setup, connection and operation'
 description: 'AMFOC01 focuser documentation – setup, operation, and specifications. Precision focusing with TMC5130 driver, MoonLite protocol compatible.'
 keywords: 'AMFOC01 focuser, telescope focuser documentation, TMC5130 driver, RP2040 processor, MoonLite protocol, astronomical focuser setup, precision focusing, astrophotography focuser, telescope automation, micro-stepping focuser'
 menubar: docs_menu
@@ -10,6 +10,8 @@ toc: false
 ---
 
 # AMFOC01 – High-Precision Focuser for Astronomy and Optics
+
+This is the documentation of the AMFOC01 telescope focuser. The price and ordering are on the [AMFOC01 product page](/products/AMFOC01/).
 
 **AMFOC01** is a highly sophisticated focuser primarily designed for astronomical telescopes, but suitable for a wide range of optical devices. This device is engineered to deliver **smooth, quiet, and highly accurate focusing** thanks to its use of state-of-the-art components—specifically the [TMC5130 micro-stepping driver](https://www.trinamic.com/products/integrated-circuits/details/tmc5130/) and the [RP2040 processor](https://www.raspberrypi.org/products/rp2040/). These technologies provide performance far superior to traditional stepper control, completely eliminating the vibrations that often compromise imaging or visual observation.
 

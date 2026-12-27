@@ -16,7 +16,7 @@ buttons:
     icon: https://lectronz-images.b-cdn.net/static/badges/buy-it-on-lectronz-medium.png
 ---
 
-Maximize the potential of your telescope mount with direct computer control.
+AMUSBMOUNT is an EQmod USB-C converter that connects a Skywatcher telescope mount directly to a computer.
 
 While many amateur astronomers appreciate mounts like Skywatcher for their optimal balance of price and quality, the true potential of many mounts, across various brands, is unlocked when connected to a computer. Enhance your observational capabilities and precision with the USBMOUNT converter.
 

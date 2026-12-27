@@ -1,7 +1,7 @@
 ---
 layout: page
-title: AMFOC01 – Handling
-subtitle: 'AMFOC01: Focuser handling'
+title: AMFOC01 User Interface and Handling
+subtitle: 'Buttons, screens and manual focusing'
 description: 'AMFOC01 handling guide – user interface, button functions, manual focusing, eyepiece mode, and configuration.'
 keywords: 'AMFOC01 handling, telescope focuser operation, focuser user interface, manual focusing, eyepiece mode, focuser configuration, astronomy equipment control'
 menubar: docs_menu

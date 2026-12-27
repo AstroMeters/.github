@@ -1,7 +1,7 @@
 ---
 layout: page
-title: AMASCHR02 AllSky Camera Heating Ring
-subtitle: 'AMASCHR02: AstroMeters AllSky Camera Heating Ring'
+title: AMASCHR02 Heating Ring Documentation
+subtitle: 'Mounting, power and temperature setting'
 description: 'AMASCHR02 autonomous heating ring for all-sky cameras, optimized for Raspberry Pi camera modules and direct module mounting.'
 keywords: 'AMASCHR02, allsky camera heating ring, dew heater, Raspberry Pi camera module, autonomous heater ring'
 menubar: docs_menu
@@ -13,7 +13,7 @@ image: '/images/docs/AMASCHR02/AMASCHR02-image.webp'
 
 ## AMASCHR02 Heating Ring
 
-The AMASCHR02 is an AstroMeters AllSky camera heating ring designed for all-sky cameras and optimized for use with Raspberry Pi camera modules.
+The AMASCHR02 is an AstroMeters AllSky camera heating ring designed for all-sky cameras and optimized for use with Raspberry Pi camera modules. The price and ordering are on the [AMASCHR02 product page](/accessories/AMASCHR02/).
 
 Its mechanical concept allows the ring to be mounted directly on the camera module, which simplifies integration and keeps the heating system compact and close to the glass dome that needs protection against condensation.
 

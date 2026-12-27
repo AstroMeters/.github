@@ -1,7 +1,7 @@
 ---
 layout: page
-title: AMSKY Viewer
-subtitle: 'AMSKY: GUI and CLI tools for sensor monitoring'
+title: AMSKY Viewer Software
+subtitle: 'GUI and command-line tools for AMSKY01 and AMSKY02'
 description: 'AMSKY Viewer – Python GUI for real-time cloud detection, sky brightness, temperature, and humidity visualization. Works with AMSKY01 and AMSKY02.'
 keywords: 'AMSKY viewer, AMSKY01, AMSKY02, PyQt5, sensor visualization, cloud detection software, sky quality monitoring, real-time data, CSV logging, thermal map visualization'
 menubar: docs_menu

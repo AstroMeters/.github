@@ -1,7 +1,7 @@
 ---
 layout: page
-title: AMSKY – Linux Setup
-subtitle: 'AMSKY: Sky quality and cloud sensors'
+title: AMSKY Sensors on Linux
+subtitle: 'Device naming, INDI driver and network access'
 description: 'AMSKY Linux usage – stable device naming, sensor_viewer.py tool, INDI driver integration, and ser2net TCP streaming. Works with AMSKY01 and AMSKY02.'
 keywords: 'AMSKY sensor, AMSKY01, AMSKY02, sky quality meter, cloud detection sensor, USB-C weather sensor, astronomical weather station, RS-485 sensor, SQM, sky monitoring, environmental sensor, observatory automation'
 menubar: docs_menu

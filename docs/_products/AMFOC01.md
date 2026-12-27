@@ -19,7 +19,7 @@ buttons:
 
 **AMFOC01 – Advanced Open-Source Telescope Focuser**
 
-Take your astronomical imaging and observing to the next level with the AMFOC01—an advanced focuser designed for demanding astronomers and tinkerers. Engineered for precise, smooth, and ultra-quiet focusing, AMFOC01 uses the state-of-the-art TMC5130 micro-stepping driver and RP2040 processor to eliminate vibration and guarantee repeatable results, night after night.
+AMFOC01 is an open-source motorized focuser for astronomical telescopes. It is made for precise, smooth and quiet focusing and uses the state-of-the-art TMC5130 micro-stepping driver and RP2040 processor to eliminate vibration and guarantee repeatable results, night after night.
 
 Although AMFOC01 is built primarily for astronomical telescopes, its flexible, adaptable design means it can serve in a wide range of optical applications, including scientific and DIY setups. Full open-source hardware, firmware, and software ensure total freedom for modifications and custom integrations.
 
