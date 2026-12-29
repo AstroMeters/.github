@@ -20,7 +20,7 @@ tags:
 
 # How to turn off all Raspberry Pi 4 LEDs in an all-sky camera
 
-Many all-sky cameras – including our [AMASC01](/products/AMASC01/) – are built around a **Raspberry Pi 4**. It is a great computer for the job, but it has several status LEDs. In a normal case nobody cares. Inside an all-sky camera, where the computer sits a few centimetres below the dome, those LEDs are a real problem.
+Many all-sky cameras – including our [AMASC01](/products/AMASC01/) – are built around a **Raspberry Pi 4**. It is a great computer for the job, but it has several status LEDs. On a desk nobody notices them. Inside an all-sky camera, where the computer sits a few centimetres below the dome, those LEDs are a real problem.
 
 > **TL;DR:** The PWR and ACT LEDs are switched off through `/sys/class/leds/`, the Ethernet LEDs by writing to the PHY register. A single systemd service (`led-off.service`, [see below](#a-simple-service-for-any-raspberry-pi-4)) does both automatically 5 minutes after every boot – so you can still see the camera starting up, but nothing shines into the dome at night.
 
@@ -32,7 +32,18 @@ The dome acts as a curved mirror. Any light source inside the housing is reflect
 - a **blinking** activity LED that makes every frame slightly different – bad for stacking, timelapses and for automatic detection algorithms,
 - **raised background** in long exposures, which reduces the limiting magnitude of the whole camera.
 
-Covering the LEDs with black tape works, but tape peels off with heat and humidity, and you lose the useful information when you are standing next to the camera and want to know whether it has booted. The cleaner solution is to switch the LEDs off in software.
+<div style="display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0;">
+  <figure style="flex: 1 1 300px; margin: 0;">
+    <img src="/images/blog/raspberry-pi-4-leds/leds-on-2026-11-07.webp" alt="All-sky frame from the AMASC01 with a visible reflection of a Raspberry Pi LED in the dome" style="width: 100%; height: auto; border-radius: 6px;" loading="lazy" />
+    <figcaption style="text-align: center; font-size: 0.9em;">LEDs on – green LED reflection in the lower right</figcaption>
+  </figure>
+  <figure style="flex: 1 1 300px; margin: 0;">
+    <img src="/images/blog/raspberry-pi-4-leds/leds-off-2026-12-28.webp" alt="All-sky frame from the AMASC01 without any LED reflection" style="width: 100%; height: auto; border-radius: 6px;" loading="lazy" />
+    <figcaption style="text-align: center; font-size: 0.9em;">LEDs off – clean frame</figcaption>
+  </figure>
+</div>
+
+Black tape over the LEDs works for a while, but it peels off with heat and humidity. It also hides the LEDs at the one moment you need them: when you are standing next to the camera and want to know whether it has booted. The cleaner solution is to switch the LEDs off in software.
 
 ## Which LEDs a Raspberry Pi 4 has
 
@@ -76,7 +87,7 @@ Setting the trigger is enough – there is no need to write to `brightness`. The
 
 ## One-off command: Ethernet LEDs
 
-The Ethernet LEDs can be switched off on a running system by writing to the LED selector register of the PHY. Linux exposes this through the standard `SIOCSMIIREG` ioctl, which is easy to call from a Python one-liner – no extra packages needed:
+The Ethernet LEDs can be switched off on a running system by writing to the LED selector register of the PHY. Linux exposes this through the standard `SIOCSMIIREG` ioctl, and a Python one-liner can call it using only the standard library:
 
 ```bash
 sudo python3 -c "import socket,fcntl,struct; fcntl.ioctl(socket.socket(socket.AF_INET,socket.SOCK_DGRAM),0x8949,struct.pack('16sHHHH',b'eth0',1,0x1c,0xb4ee,0))"
@@ -88,7 +99,7 @@ What the numbers mean:
 - `eth0` – the network interface, `1` – the PHY address of the Raspberry Pi 4,
 - `0x1c` – the Broadcom shadow register, `0xb4ee` – write to the *LED selector* shadow register and set both LEDs to "off".
 
-Both LEDs go dark immediately, the network keeps working normally. The setting lasts until the next reboot, which also brings the LEDs back.
+Both LEDs go dark immediately and the network keeps working normally. The setting lasts until the next reboot, which also brings the LEDs back.
 
 ### Alternative: config.txt
 
@@ -102,7 +113,7 @@ dtparam=eth_led1=4
 
 In both cases you can still check the link with `ip link` or simply by connecting to the camera over the network.
 
-## The reliable way: turn the LEDs off 5 minutes after boot
+## Turn the LEDs off automatically 5 minutes after boot
 
 The one-off commands are lost after every reboot. You could switch the LEDs off permanently in `config.txt`, but doing that from the very first second has a drawback: when you power the camera on, you have no idea whether the Raspberry Pi has actually started.
 
@@ -110,7 +121,7 @@ A better compromise is to **let the LEDs work normally for the first 5 minutes**
 
 ### A simple service for any Raspberry Pi 4
 
-All of this fits into a single **systemd service** – no extra scripts, no timers. Open a new service file in a text editor:
+All of this fits into a single **systemd service**. Open a new service file in a text editor:
 
 ```bash
 sudo nano /etc/systemd/system/led-off.service
@@ -150,8 +161,10 @@ After the next reboot the LEDs behave normally for 5 minutes and then go dark. T
 sudo systemctl disable led-off.service
 ```
 
-### How we do it in the AMASC01
+### How we do it in the [AMASC01](/products/AMASC01/)
 
-In the [AMASC01](/products/AMASC01/) all-sky camera the solution is a bit more elaborate – it contains a systemd timer and a separate bash script – but in principle it works exactly the same way as the service above. All indicator LEDs of the camera are brought out of the camera body, so you can see the state of the camera without any LED shining inside the dome. The internal LEDs mounted directly on the Raspberry Pi are switched off.
+In the [AMASC01](/products/AMASC01/) all-sky camera the solution is a bit more elaborate – it contains a systemd timer and a separate bash script – but in principle it works the same way as the service above. All indicator LEDs of the camera are brought out of the camera body, so you can see the state of the camera without any LED shining inside the dome. The internal LEDs mounted directly on the Raspberry Pi are switched off.
 
-The external LEDs are also dimmable: at night they dim automatically, because a bright light could disturb other instruments around the camera. Whether the LEDs only dim or switch off completely is a matter of configuration.
+The external LEDs are also dimmable: at night they dim automatically, because a bright light could disturb other instruments around the camera. You choose in the configuration whether the LEDs only dim or switch off completely.
+
+If you would rather have a camera where all of this is already solved, have a look at the [AMASC01 all-sky camera](/products/AMASC01/).
