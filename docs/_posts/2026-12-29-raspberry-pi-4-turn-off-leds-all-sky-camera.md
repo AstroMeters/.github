@@ -3,7 +3,7 @@ layout: post
 title: "How to turn off all Raspberry Pi 4 LEDs in an all-sky camera"
 description: "The power, activity and Ethernet LEDs of a Raspberry Pi 4 reflect inside the dome of an all-sky camera. Here is how to switch them off – with one-off commands and a systemd service that turns them all off 5 minutes after boot."
 keywords: "Raspberry Pi 4, LED, turn off LED, disable LED, PWR LED, ACT LED, Ethernet LED, eth_led0, eth_led1, SIOCSMIIREG, BCM54213PE, systemd service, all-sky camera, dome reflections, AMASC01, AstroMeters"
-date: 2026-12-16
+date: 2026-12-29
 author: Roman Dvořák
 lang: en
 subtitle: "Stop the status LEDs from shining into the dome of your all-sky camera"
