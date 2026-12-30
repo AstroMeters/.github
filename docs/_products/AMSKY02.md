@@ -58,7 +58,7 @@ Both SQM channels deliver real-time readings in lux and mag/arcsec² for standar
 Precision-calibrated temperature and humidity measurement for comprehensive meteorological data collection.
 
 **Flexible Power & Connectivity**
-USB-C (5V bus-powered) or external 8-13V DC supply. Dual interface: USB CDC serial for plug-and-play operation, or RS485 for industrial-grade long-distance communication.
+USB-C (5V bus-powered) or external 7–14 V DC supply. Dual interface: USB CDC serial for plug-and-play operation, or RS485 for industrial-grade long-distance communication.
 
 **ASCII Text Protocol**
 Simple, human-readable command structure enables rapid integration into existing automation systems without complex parsing libraries.

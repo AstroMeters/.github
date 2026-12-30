@@ -108,7 +108,7 @@ Wiring details are in the [AMRAIN01 documentation](/docs/AMRAIN01/).
  * **Electrode patterns:** 2 fine zones, 2 coarse zones
  * **Sensing area:** approx. 20 cm², tilted by 30°
  * **Heater power:** approx. 9 W peak, approx. 3 W average
- * **Supply:** 12 V DC
+ * **Supply:** 7–14 V DC
  * **Interfaces:** USB-C, RS485 (Modbus RTU planned), open-drain output
  * **Open-drain output:** 5 to 24 V DC, max. 100 mA, configurable logic
  * **Configuration:** over USB-C, web app or serial interface (planned)
@@ -140,7 +140,7 @@ Dirt on one zone affects mainly that zone, because the four zones are measured s
 
 ### How does AMRAIN01 connect to a roof or dome controller?
 
-AMRAIN01 has an open-drain output for direct wiring to a controller. USB-C and RS485 are available for a computer or another control system. Modbus RTU is planned as the RS485 protocol. The sensor is supplied with 12 V DC.
+AMRAIN01 has an open-drain output for direct wiring to a controller. USB-C and RS485 are available for a computer or another control system. Modbus RTU is planned as the RS485 protocol. The sensor is supplied with 7–14 V DC.
 
 ### How can I order AMRAIN01?
 
@@ -176,7 +176,7 @@ AMRAIN01 is planned to be available in Q1 2027. The preferred way to order is by
         { "@type": "PropertyValue", "name": "Sensing area", "value": "Approx. 20 cm², tilted by 30°" },
         { "@type": "PropertyValue", "name": "Peak heater power", "value": "Approx. 9 W" },
         { "@type": "PropertyValue", "name": "Average heater power", "value": "Approx. 3 W" },
-        { "@type": "PropertyValue", "name": "Supply", "value": "12 V DC" },
+        { "@type": "PropertyValue", "name": "Supply", "value": "7–14 V DC" },
         { "@type": "PropertyValue", "name": "Interfaces", "value": "USB-C, RS485 (Modbus RTU planned), open-drain output" },
         { "@type": "PropertyValue", "name": "Configuration", "value": "Over USB-C, web app or serial interface (planned)" },
         { "@type": "PropertyValue", "name": "Housing", "value": "Aluminium tube, 50 mm diameter, with a nylon (PA12) head" },

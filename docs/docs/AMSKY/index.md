@@ -111,7 +111,7 @@ The infrared cloud sensor is based on a dual thermopile array with 32×48 pixel 
     </tr>
     <tr>
       <td><strong>Power supply</strong></td>
-      <td colspan="2" style="text-align: center;">USB bus power or external 8–13 V DC</td>
+      <td colspan="2" style="text-align: center;">USB bus power or external 7–14 V DC</td>
     </tr>
     <tr>
       <td><strong>Ingress protection</strong></td>

@@ -2,7 +2,7 @@
 layout: page
 title: AMRAIN01 Rain Sensor Documentation
 subtitle: 'Wiring, configuration and maintenance'
-description: 'AMRAIN01 rain sensor documentation: how it works, placement, wiring of 12 V DC, USB-C, RS485 and open-drain output, and maintenance. Preliminary.'
+description: 'AMRAIN01 rain sensor documentation: how it works, placement, wiring of 7–14 V DC, USB-C, RS485 and open-drain output, and maintenance. Preliminary.'
 keywords: 'AMRAIN01, AMRAIN, rain sensor documentation, capacitive rain sensor, heated rain sensor, observatory rain sensor wiring, RS485 rain sensor, Modbus RTU, open-drain output, roof controller'
 menubar: docs_menu
 show_sidebar: false
@@ -74,21 +74,21 @@ The connectors are at the bottom of the tube: one USB-C connector and one five-p
 |---|---|
 | OUT | Open-drain output, switches to GND |
 | GND | Ground, common for power, RS485 and the output |
-| PWR | Power supply, +12 V DC |
+| PWR | Power supply, 7–14 V DC |
 | B | RS485 line B |
 | A | RS485 line A |
 
 <div class="notification is-warning is-light">
-  <strong>Warning:</strong> Switch the power off before you change the wiring. Check the polarity of the 12 V supply before you switch it on.
+  <strong>Warning:</strong> Switch the power off before you change the wiring. Check the polarity of the supply before you switch it on.
 </div>
 
 ### Power supply
 
-The sensor is supplied with 12 V DC. The heater takes approx. 9 W at peak, which is approx. 0.75 A at 12 V, and approx. 3 W on average. A power supply for at least 1 A is recommended, to leave a margin above the peak current.
+The sensor is supplied with 7–14 V DC. At 12 V the heater takes approx. 9 W at peak, which is approx. 0.75 A, and approx. 3 W on average. The peak power depends on the supply voltage: approx. 3 W at 7 V and approx. 12 W at 14 V. A power supply for at least 1 A is recommended, to leave a margin above the peak current.
 
 ### USB-C
 
-USB-C connects the sensor to a computer. It is used for [configuration](#configuration). The heater needs the 12 V supply, so USB alone is not enough for normal operation.
+USB-C connects the sensor to a computer. It is used for [configuration](#configuration). The heater is supplied only from PWR, so USB alone is not enough for normal operation.
 
 ### RS485
 
@@ -111,7 +111,7 @@ The factory settings are address 1, 19200 Bd and 8E1. All registers are in the [
 The output is a switch to GND. It does not supply any voltage of its own. The input of the roof or dome controller therefore needs a pull-up resistor. If the input already has a pull-up inside, no external resistor is needed. GND is common to the power supply and the output.
 
 <figure style="text-align: center; margin-left: 0; margin-right: 0;">
-  <img src="/images/docs/AMRAIN01/AMRAIN01_wiring_output.svg" alt="Wiring of AMRAIN01: OUT to the controller input with a pull-up resistor to 5 to 24 V, common GND, and PWR to a 12 V DC supply for at least 1 A" style="width: 560px; max-width: 100%; height: auto;" loading="lazy">
+  <img src="/images/docs/AMRAIN01/AMRAIN01_wiring_output.svg" alt="Wiring of AMRAIN01: OUT to the controller input with a pull-up resistor to 5 to 24 V, common GND, and PWR to a 7–14 V DC supply for at least 1 A" style="width: 560px; max-width: 100%; height: auto;" loading="lazy">
   <figcaption>Wiring of the power supply and the open-drain output.</figcaption>
 </figure>
 
@@ -180,7 +180,7 @@ AMRAIN01 helps to protect the observatory, but it should not be the only protect
 | Zones | 2 fine, 2 coarse |
 | Sensing area | Approx. 20 cm², tilted by 30° |
 | Heater power | Approx. 9 W peak, approx. 3 W average |
-| Supply | 12 V DC |
+| Supply | 7–14 V DC |
 | Interfaces | USB-C, RS485 (Modbus RTU), open-drain output |
 | Measured values | Rain, surface temperature, heater power, temperature and humidity in the housing (SHT41) |
 | Open-drain output | 5 to 24 V DC, max. 100 mA, configurable logic |
