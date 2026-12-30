@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" width="720" height="560" role="img" font-family="Arial,Helvetica,sans-serif" font-size="22" fill="#22303c"><title>Connecting AMASC01 with a PoE+ injector</title>
+<rect width="720" height="560" fill="#fff"/>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M230 95H390" stroke="#6b7884" stroke-width="4" stroke-dasharray="10 9"/>
+<path d="M460 150V262" stroke="#1d5fa8" stroke-width="6"/>
+<path d="M630 335V505H125V478" stroke="#1b7a43" stroke-width="6"/>
+</g>
+<!-- computer -->
+<rect x="20" y="40" width="210" height="110" rx="10" fill="#f3f6f9" stroke="#22303c" stroke-width="3"/>
+<text x="125" y="90" text-anchor="middle" font-weight="bold">Computer</text>
+<text x="125" y="120" text-anchor="middle">web browser</text>
+<text x="310" y="68" text-anchor="middle" fill="#55626e">cable</text>
+<text x="310" y="130" text-anchor="middle" fill="#55626e">or Wi-Fi</text>
+<!-- router -->
+<rect x="390" y="40" width="310" height="110" rx="10" fill="#f3f6f9" stroke="#22303c" stroke-width="3"/>
+<text x="545" y="90" text-anchor="middle" font-weight="bold">Router or switch</text>
+<text x="545" y="120" text-anchor="middle">your network</text>
+<text x="480" y="203" fill="#1d5fa8" font-weight="bold">Ethernet: data</text>
+<!-- injector -->
+<rect x="390" y="230" width="310" height="150" rx="10" fill="#fff" stroke="#22303c" stroke-width="3"/>
+<rect x="410" y="248" width="100" height="58" rx="6" fill="#eaf2fa" stroke="#1d5fa8" stroke-width="3"/>
+<text x="460" y="285" text-anchor="middle" fill="#1d5fa8" font-weight="bold">LAN</text>
+<rect x="580" y="248" width="100" height="58" rx="6" fill="#e9f5ee" stroke="#1b7a43" stroke-width="3"/>
+<text x="630" y="285" text-anchor="middle" fill="#1b7a43" font-weight="bold">PoE</text>
+<text x="500" y="352" text-anchor="middle" font-weight="bold">PoE+ injector</text>
+<!-- mains -->
+<path d="M390 305H345" fill="none" stroke="#c62828" stroke-width="5" stroke-linecap="round"/>
+<text x="335" y="300" text-anchor="end" fill="#c62828" font-weight="bold">Mains</text>
+<text x="335" y="326" text-anchor="end" fill="#c62828" font-weight="bold">power</text>
+<path d="M630 306V380" fill="none" stroke="#1b7a43" stroke-width="6"/>
+<!-- camera -->
+<path d="M70 262A55 55 0 0 1 180 262" fill="#eaf2fa" stroke="#8996a3" stroke-width="3"/>
+<rect x="60" y="262" width="130" height="34" rx="4" fill="#dfe5ea" stroke="#8996a3" stroke-width="3"/>
+<rect x="68" y="296" width="114" height="182" rx="4" fill="#f1f4f7" stroke="#8996a3" stroke-width="3"/>
+<text x="125" y="385" text-anchor="middle" font-size="20" font-weight="bold">AMASC01</text>
+<text x="380" y="485" text-anchor="middle" fill="#1b7a43" font-weight="bold">Ethernet: data and PoE+ power</text>
+<text x="380" y="540" text-anchor="middle" fill="#55626e">up to 100 m</text>
+</svg>

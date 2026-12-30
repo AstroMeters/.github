@@ -24,7 +24,7 @@ hero_image: '/images/products/AMASC01/amasc01_hero.webp'
 </div>
 
 <p class="has-text-centered">
-  <a href="https://caelum.astrometers.eu/guide/getting-started">Getting started</a> ·
+  <a href="https://caelum.astrometers.eu/getting-started">Getting started</a> ·
   <a href="https://github.com/roman-dvorak/caelum">Source code on GitHub</a>
 </p>
 

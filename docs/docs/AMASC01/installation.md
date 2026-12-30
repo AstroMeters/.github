@@ -32,16 +32,21 @@ Before beginning installation, ensure you have:
 ### Location Selection
 
 Choose an installation location that provides:
-- **Unobstructed sky view** – 180° clear view in all directions
+- **Unobstructed sky view** – 180° clear view in all directions, not blocked by trees or buildings
+- **No direct light from lamps** – no street lamp or other light should shine directly on the camera
 - **Stable support structure** – pole mount, roof mount, or dedicated stand
 - **Accessibility** – easy access for maintenance and cleaning
 - **Weather consideration** – protected from extreme wind loads if possible
+
+{% include amasc01-places.html %}
 
 > **Note:** AMASC01 is designed for permanent, round-the-clock exposure to the open sky. Direct sunlight on the dome is part of normal daytime operation and does not harm the camera, so there is no need to shade it or to avoid sunny locations.
 
 ### Physical Mounting
 
 The **preferred and recommended mounting method** uses a pair of **80 mm diameter two-bolt clamps with rubber inserts** to secure the camera to a tube or pole. This mounting system provides excellent stability.
+
+{% include amasc01-mounting.html %}
 
 #### Option 1: Vertical Pole Mounting (Recommended)
 
@@ -109,8 +114,7 @@ Regardless of mounting method:
 1. **Route Ethernet cable** from camera to network connection point
 2. **Secure cable to fixed structure** as soon as possible – cable must be firmly attached to prevent movement
 3. **Protect cable** from weather exposure using conduit or cable tray
-4. **Create drip loop** below connection point to prevent water ingress
-5. **Leave some slack** for camera adjustments and maintenance
+4. **Leave only a little slack** for camera adjustments and maintenance, without large loops – ice and wind easily tear them off
 
 **Important**: Cable must be properly secured to prevent damage from weather conditions. Forming ice, snow load, or wind can put significant stress on the cable, potentially tearing it loose and damaging the camera. Careful cable securing is critical for long-term reliability.
 
@@ -121,26 +125,26 @@ Regardless of mounting method:
 1. **Connect Ethernet cable** to camera's RJ45 port
 2. **Connect other end** to a PoE+ switch or PoE+ injector
 3. **Verify PoE power** – ensure switch/injector supports PoE+ (IEEE 802.3at); PoE (802.3af) alone is not sufficient
-4. **Check power indicator** – one LED on the bottom side of the camera will illuminate approximately 3 seconds after power connection. On AMASC01E, the LEDs stay off until the software starts
-5. **Camera will boot automatically** when power is applied (takes ~1-2 minutes)
+4. **Check power indicator** – the **Power** LED on the bottom side of the camera lights up within about 5 seconds after power connection. With a PoE+ switch, this can depend on whether the PoE output of the port is turned on
+5. **Camera will boot automatically** when power is applied (takes ~1-2 minutes). Within about a minute, the **Storage** LED starts to blink
 
 <p align="center">
   <img
-    src="/images/docs/AMASC01/poe-adapter-diagram.webp"
-    alt="Diagram of PoE adapter and network connection for AMASC01"
+    src="/images/docs/AMASC01/amasc01-first-connection.svg"
+    alt="Wiring: the computer and the LAN port of the PoE+ injector are connected to the same router or switch, the PoE port of the injector is connected to the camera, the injector is plugged into mains power"
     width="72%"
   />
 </p>
 <p align="center" style="font-size:90%">
-  Example wiring diagram showing AMASC01 connection through a PoE injector / adapter.
+  Example wiring diagram showing AMASC01 connection through a PoE+ injector (IEEE 802.3at).
 </p>
 
 ### Verify Network Connection
 
 1. **Check link LED** on PoE switch/injector (if available)
 2. **Wait for boot** – camera needs time to initialize
-3. **Check camera network activity** – the middle LED indicator shows network port activity. This LED will only illuminate when the camera is fully booted and connected to an active switch or other network device, confirming the camera is communicating over the network
-   - **AMASC01E**: the LEDs stay off until the software starts. They are dimmed at night, by default from 18:00 to 07:00, starting 5 minutes after power-on. Weak LEDs at night do not mean that the camera is off
+3. **Check camera network activity** – the middle LED (**Network**) blinks with the activity of the network port. It starts within about a minute after power-on, and only when the camera is connected to an active switch or other network device
+   - **AMASC01E**: the LEDs are dimmed at night, by default from 18:00 to 07:00, starting 5 minutes after power-on. Weak LEDs at night do not mean that the camera is off
 4. **Locate camera IP address**:
    - **Default hostname**: `astrometers-allsky` – in home networks, you can try to access the camera directly at `http://astrometers-allsky`
    - Check DHCP server logs
@@ -156,10 +160,12 @@ Regardless of mounting method:
 
 1. **Open web browser** on a computer connected to same network
 2. **Navigate to camera IP**: `http://[camera-ip]`
-3. **Login** with default credentials (admin/secret)
+3. **Log in**:
+   - **Cameras with [Caelum](/docs/AMASC01/caelum/)** (sold from October 2026): the user name is `admin`. The administrator password is unique for each camera and is provided when the camera is delivered. If you did not receive it, write to [info@astrometers.eu](mailto:info@astrometers.eu?subject=AMASC01%20password)
+   - **Older cameras with the [AllskyTeam/allsky](/docs/AMASC01/base-software-stack/) software** (sold before October 2026): the default login is `admin` / `secret`, unless it was changed
 4. **Verify camera is functioning** – you should see live preview
 
-> **Important:** Change the default password immediately after the first login. The default credentials are publicly documented, so leaving them unchanged allows anyone on your network to access and reconfigure the camera.
+> **Important:** Change the password after the first login. This is necessary mainly on older cameras: their default login is publicly known, so anyone on your network could access and reconfigure the camera.
 
 ### Network Configuration (Optional)
 
