@@ -1,0 +1,44 @@
+# Device cards on the documentation home page (/docs/), see _includes/docs-cards.html
+devices:
+  - name: AMASC01
+    text: All-sky camera
+    link: /docs/AMASC01/
+    image: /images/docs/cards/AMASC01.webp
+    alt: AMASC01 all-sky camera mounted on a pole
+
+  - name: AMSKY02
+    text: Sky quality and cloud sensor
+    link: /docs/AMSKY/
+    image: /images/docs/cards/AMSKY02.webp
+    alt: AMSKY02 sky quality and cloud sensor
+
+  - name: AMRAIN01
+    text: Heated rain sensor
+    link: /docs/AMRAIN01/
+    image: /images/docs/cards/AMRAIN01.webp
+    alt: AMRAIN01 rain sensor with its slanted sensing surface
+
+  - name: AMFOC01
+    text: Telescope focuser
+    link: /docs/AMFOC01/
+    image: /images/docs/cards/AMFOC01.webp
+    alt: AMFOC01 focuser control unit with a display and buttons
+
+  - name: AMUSBMOUNT01
+    text: USB-C adapter for Skywatcher mounts
+    link: /docs/USBMOUNT01/
+    image: /images/docs/cards/AMUSBMOUNT01.webp
+    alt: AMUSBMOUNT01 USB-C to mount adapter board
+
+  - name: AMASCHR02
+    text: Heating ring for all-sky cameras
+    link: /docs/components/AMASCHR02/
+    image: /images/docs/cards/AMASCHR02.webp
+    alt: AMASCHR02 heating ring around a camera lens
+
+software:
+  - name: Caelum
+    text: Capture software for all-sky cameras
+    link: https://caelum.astrometers.eu
+    image: /images/docs/cards/Caelum.webp
+    alt: Caelum web interface with a live all-sky image and a sky map drawn over it

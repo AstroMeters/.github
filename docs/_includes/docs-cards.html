@@ -1,0 +1,13 @@
+<style>
+.docs-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1.25rem; margin: 1.5rem 0 2rem; }
+.docs-cards .card { display: block; margin: 0 !important; overflow: hidden; transition: box-shadow .15s, transform .15s; }
+.docs-cards .card:hover, .docs-cards .card:focus-visible { transform: translateY(-2px); box-shadow: 0 .5em 1.25em rgba(10, 10, 10, .2); }
+.docs-cards img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.docs-cards .card-content { padding: 1rem; }
+.docs-cards .card-content p { margin: 0; line-height: 1.35; }
+.docs-cards .docs-card-name { font-size: 1.15rem; font-weight: 600; }
+@media (max-width: 520px) { .docs-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } .docs-cards .card-content { padding: .75rem; } .docs-cards .docs-card-name { font-size: 1rem; } .docs-cards .card-content p + p { font-size: .875rem; } }
+</style>
+<div class="docs-cards">
+{% for card in site.data.docs_cards[include.group] %}<a class="card" href="{{ card.link | relative_url }}"><img src="{{ card.image | relative_url }}" alt="{{ card.alt }}" width="640" height="480"><div class="card-content"><p class="docs-card-name">{{ card.name }}</p><p>{{ card.text }}</p></div></a>
+{% endfor %}</div>
