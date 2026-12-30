@@ -22,6 +22,8 @@
       link: /docs/AMSKY/viewer
     - name: AMSKY usage
       link: /docs/AMSKY/sw-linux
+    - name: Modbus and USB commands
+      link: /docs/AMSKY/modbus/
 
 - label: Rain sensor AMRAIN
   link: /docs/AMRAIN01/

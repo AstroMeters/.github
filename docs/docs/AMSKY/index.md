@@ -125,15 +125,12 @@ The infrared cloud sensor is based on a dual thermopile array with 32×48 pixel 
 
 ### USB-C (CDC Serial)
 
-- Virtual serial port communication.
-- Outputs real-time sensor data in ASCII or structured format.
+The sensor appears as a virtual serial port and sends its data as text lines, about 2 times per second. Settings are changed with text commands in a terminal. See [Set up the sensor over USB](/docs/AMSKY/modbus/#set-up-the-sensor-over-usb).
 
-### RS-485
+### RS-485 (Modbus RTU)
 
-- Industrial interface for robust long-distance communication.
-- Suitable for integration into SCADA or observatory control systems.
+The sensor is a Modbus RTU server with factory address 1, 19200 Bd, 8E1. Measured values, the thermal image and all settings are available in registers. See the [Modbus register map](/docs/AMSKY/modbus/#modbus-communication).
 
-### Communication Protocol
+### Alert Output
 
-- Open protocol with documented commands and responses.
-- Available API and example code for integration.
+The open-collector output OUT is connected to GND only when the sky is clear and the data are valid. Clouds, a fault, a loss of power and a broken wire leave it open. See [Alert output](/docs/AMSKY/modbus/#alert-output).
