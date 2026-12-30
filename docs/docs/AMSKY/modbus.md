@@ -44,7 +44,7 @@ The evaluation runs about 2 times per second. To adjust the threshold for your s
 
 ## Alert Output
 
-The open-collector output OUT is connected to GND only when the sky is clear and the data are valid. A controller therefore sees a fault or a broken wire the same way as clouds.
+The open-drain output OUT is connected to GND only when the sky is clear and the data are valid. A controller therefore sees a fault or a broken wire the same way as clouds.
 
 <div class="table-container" markdown="1">
 

@@ -6,20 +6,20 @@ product_code: AMRAIN01
 price: 225 EUR
 merchant:
   exclude: true   # in development, not on sale yet; remove when sales start
-keywords: 'AMRAIN01, AMRAIN, rain sensor, capacitive rain sensor, heated rain sensor, observatory rain detector, dome safety sensor, roll-off roof automation, drizzle detection, RS485 rain sensor, Modbus RTU rain sensor, USB-C sensor, observatory automation'
+keywords: 'AMRAIN01, AMRAIN, rain sensor, capacitive rain sensor, heated rain sensor, observatory rain detector, dome safety sensor, roll-off roof automation, RS485 rain sensor, Modbus RTU rain sensor, USB-C sensor, observatory automation'
 layout: product
 seo:
   type: WebPage
 hero_image: '/images/products/AMRAIN01/AMRAIN01_hero.webp'
 image: '/images/products/AMRAIN01/AMRAIN01_main.webp'
 features:
-    - label: Detects water drops of different sizes, from fine drizzle to large drops
+    - label: Detects water drops of different sizes
       icon: fa-cloud-rain
     - label: Four separate sensing zones, dirt on one does not blind the others
       icon: fa-th-large
     - label: Capacitive sensing, no exposed electrodes
       icon: fa-tint
-    - label: Actively heated surface held at a set temperature, against drift, dew, frost and snow
+    - label: Heated surface held at a set temperature to limit drift, and to help against dew and frost
       icon: fa-fire
     - label: Surface tilted by 30° for water run-off
       icon: fa-tint-slash
@@ -38,9 +38,9 @@ buttons:
 
 {% include amrain01-hero.html %}
 
-AMRAIN01 is a heated capacitive rain sensor for observatories. It is designed to detect the first drops of rain, so that the roof or dome can close before the telescope gets wet.
+AMRAIN01 is a heated capacitive rain sensor for observatories. It is designed to detect the beginning of rain, so that the roof or dome can close and protect the telescope.
 
-It is the first model in the **AMRAIN** series and complements the [AMSKY02](/products/AMSKY02/) cloud sensor. AMSKY02 watches the clouds, and AMRAIN01 detects the first drops.
+It is the first model in the **AMRAIN** series and complements the [AMSKY02](/products/AMSKY02/) cloud sensor. AMSKY02 watches the clouds, and AMRAIN01 detects the rain itself.
 
 <div class="notification is-info is-light">
   <strong>Note:</strong> AMRAIN01 is in development. Availability is planned for Q1 2027. Parameters may change before release.
@@ -49,13 +49,13 @@ It is the first model in the **AMRAIN** series and complements the [AMSKY02](/pr
 ## Key Features
 
 **Detects Drops of Different Sizes**
-The sensing surface has four zones of equal area with two electrode patterns. The fine pattern responds to very small drops, such as drizzle. The coarse pattern responds mainly to larger drops.
+The sensing surface has four zones of equal area with two electrode patterns. The fine pattern is more sensitive to small drops. The coarse pattern responds mainly to larger drops.
 
 **Capacitive Sensing**
 A water drop on the surface changes the capacitance of the electrodes underneath. A protective layer covers the electrodes and keeps water away from the metal.
 
 **Actively Heated, Temperature-Controlled Surface**
-A heating element inside the sensor board warms the sensing surface. A digital temperature sensor on the same board measures its temperature, and the heater is controlled to hold a set temperature. This minimises temperature drift, so changes in ambient temperature have little effect on the capacitance reading. The heater is also designed to keep dew and frost off, melt snow, and dry the surface after rain. If the board gets too hot, the temperature sensor can switch the heater off in hardware, even if the firmware stops responding.
+A heating element inside the sensor board warms the sensing surface. A digital temperature sensor on the same board measures its temperature, and the heater is controlled to hold a set temperature. This minimises temperature drift, so changes in ambient temperature have little effect on the capacitance reading. A surface warmer than the air also helps against dew and frost, and dries faster after rain. If the surface gets too hot, the firmware switches the heater off and reports a fault.
 
 **Tilted Sensing Surface**
 The surface is tilted by 30° and the electrodes run along the slope, so water drains towards the lower edge.
@@ -65,18 +65,30 @@ The surface is tilted by 30° and the electrodes run along the slope, so water d
   <figcaption>Sensing surface with two fine and two coarse zones. Render of the prototype design.</figcaption>
 </figure>
 
+## More Than a Rain / No Rain Signal
+
+Many rain sensors only give a switched output: rain or no rain. AMRAIN01 has such an output too, and it also provides the measured data behind the decision:
+
+| Data | What it shows |
+|---|---|
+| Capacitance of each zone | How much water or dirt is on the zone, compared with its clean range |
+| State of each zone | Clean, wet, dirty or faulty, as evaluated by the sensor |
+| Rain | No rain, light rain or heavy rain, number of drops, drops per minute, time since the last drop |
+| Temperatures and heater | Temperature of the sensing surface, calculated heater power, temperature and humidity in the housing |
+| Sensor status | Safe or unsafe, faults and warnings |
+
+Log the data on a computer to see later why the roof closed, to set your own limits for each zone, or to notice a dirty zone early. The data are available over USB-C, and Modbus RTU over RS485 is planned. All values are listed in the [Modbus register map](/docs/AMRAIN01/modbus/#input-registers).
+
 ## Why Four Zones
 
 Each pattern is used twice, once in the upper half and once in the lower half of the surface. Every zone has its own measurement channel.
 
- * **Drops of different sizes.** Comparing the fine and coarse zones is intended to show whether the drops are small or large.
- * **Dirt on one zone does not blind the sensor.** Dirt, a bird dropping or a leaf affects mainly the zone that it covers. The others keep their sensitivity.
- * **Slow changes look different from rain.** Dew and any remaining temperature drift develop slowly and in a similar way on all zones. A drop causes a sudden change.
- * **Fewer false alarms.** Rain wets several zones, while an insect or a leaf usually covers only one. The zones can be checked against each other before the roof closes.
- * **Both patterns at the top and at the bottom.** Water that collects at the lower edge does not affect only one pattern. The upper and lower zones can also be compared while the surface dries.
- * **Service hint.** A zone that stays different from the others for a long time can indicate dirt or a fault.
-
-Evaluation across the zones is planned for the release firmware and is still in development.
+ * **Drops of different sizes.** The fine zones are more sensitive to small drops, the coarse zones respond mainly to larger drops.
+ * **Dirt on one zone does not blind the sensor.** Dirt, a bird dropping or a leaf affects mainly the zone that it covers. The sensor reports a zone that stays dirty and continues with the others.
+ * **Slow changes are not counted as drops.** Temperature drift develops slowly, while a drop causes a sudden change.
+ * **Fewer false alarms.** The sensor reports rain only when at least two zones show it. Water, dirt or an insect on one zone causes a warning, and the output does not change.
+ * **Adjustable sensitivity.** The number of drops and the number of zones needed for a rain signal can be changed. One zone gives the fastest reaction, but more false alarms.
+ * **Both patterns at the top and at the bottom.** Water that collects at the lower edge does not affect only one pattern.
 
 <figure style="text-align: center; margin-left: 0; margin-right: 0;">
   <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
@@ -118,7 +130,11 @@ Wiring details are in the [AMRAIN01 documentation](/docs/AMRAIN01/).
 
 ### How does AMRAIN01 work together with a cloud sensor?
 
-The two sensors complement each other. [AMSKY02](/products/AMSKY02/) watches a large part of the sky and shows clouds approaching, so the observatory can react before the rain arrives. AMRAIN01 responds at the moment the first drops land on its surface. Together they give an early warning and a direct confirmation of rain.
+The two sensors complement each other. [AMSKY02](/products/AMSKY02/) watches a large part of the sky and shows clouds approaching, so the observatory can react before the rain arrives. AMRAIN01 reports rain when drops land on at least two of its four zones. Together they give an early warning and a direct confirmation of rain.
+
+### How is AMRAIN01 different from other rain sensors?
+
+Many rain sensors only switch an output when it rains. AMRAIN01 has a switched output as well, and it also gives the data behind it: the capacitance and state of each of its four zones, the number of drops, temperatures and warnings. You can log these data, check why the sensor reported rain, and adjust its limits.
 
 ### How does a capacitive rain sensor differ from a resistive one?
 
@@ -128,15 +144,15 @@ A capacitive sensor detects the change in capacitance caused by water on a cover
 
 ### Why is the rain sensor heated?
 
-Dew, frost and snow can also cover the sensing surface. Heating is intended to keep the surface clear and to dry it after rain, so that the sensor is ready to detect new drops. The heater also holds the surface at a set temperature, which minimises temperature drift of the measurement.
+Dew and frost can also cover the sensing surface. A surface warmer than the air helps against dew and frost and dries faster after rain, so that the sensor is ready to detect new drops. The heater also holds the surface at a set temperature, which minimises temperature drift of the measurement.
 
 ### Can AMRAIN01 tell dew from rain?
 
-It is designed to help with this in two ways. The heater is intended to keep dew off the surface, and the fine and coarse zones respond differently to small and large drops. AMRAIN01 is still in development, so this function may change before release.
+Partly. Dew forms slowly, so it is not counted as separate drops, and a heated surface helps to keep it off. If dew still wets at least two zones above their limits for a minute, the sensor reports rain. AMRAIN01 is still in development, so this function may change before release.
 
 ### What happens if part of the sensor gets dirty?
 
-Dirt on one zone affects mainly that zone, because the four zones are measured separately. The other three can still detect drops. Clean the surface when it is dirty.
+Dirt on one zone affects mainly that zone, because the four zones are measured separately. The sensor shows a warning, leaves the dirty zone out and continues with the other three. Clean the surface when it is dirty.
 
 ### How does AMRAIN01 connect to a roof or dome controller?
 

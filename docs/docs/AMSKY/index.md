@@ -123,6 +123,23 @@ The infrared cloud sensor is based on a dual thermopile array with 32×48 pixel 
 
 ## Interfaces
 
+### Connector pinout (AMSKY02)
+
+<figure style="text-align: center; margin-left: 0; margin-right: 0;">
+  <a href="/images/docs/AMSKY01/AMSKY02_pinout.webp"><img src="/images/docs/AMSKY01/AMSKY02_pinout.webp" alt="AMSKY02 seen from the bottom: USB-C on the left, TEMP window in the middle, and terminals from left to right OUT, GND, PWR, B and A" width="2000" height="1130" style="width: 100%; height: auto;" loading="lazy"></a>
+  <figcaption>AMSKY02, bottom view. The revision and serial number in the picture are examples. Select the picture to open it in full size.</figcaption>
+</figure>
+
+Terminals from left to right in the bottom view:
+
+| Terminal | Function |
+|---|---|
+| OUT | Open-drain output, switches to GND |
+| GND | Ground, common for power, RS-485 and the output |
+| PWR | Power supply, 7–14 V DC |
+| B | RS-485 line B |
+| A | RS-485 line A |
+
 ### USB-C (CDC Serial)
 
 The sensor appears as a virtual serial port and sends its data as text lines, about 2 times per second. Settings are changed with text commands in a terminal. See [Set up the sensor over USB](/docs/AMSKY/modbus/#set-up-the-sensor-over-usb).
@@ -133,4 +150,4 @@ The sensor is a Modbus RTU server with factory address 1, 19200 Bd, 8E1. Measure
 
 ### Alert Output
 
-The open-collector output OUT is connected to GND only when the sky is clear and the data are valid. Clouds, a fault, a loss of power and a broken wire leave it open. See [Alert output](/docs/AMSKY/modbus/#alert-output).
+The open-drain output OUT is connected to GND only when the sky is clear and the data are valid. Clouds, a fault, a loss of power and a broken wire leave it open. See [Alert output](/docs/AMSKY/modbus/#alert-output).

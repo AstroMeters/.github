@@ -20,7 +20,7 @@ hero_image: '/images/products/AMRAIN01/AMRAIN01_hero.webp'
 This page describes the Modbus RTU registers of the [AMRAIN01](/docs/AMRAIN01/) rain sensor. The settings have the same names in the web app and in the serial interface.
 
 <div class="notification is-info is-light">
-  <strong>Note:</strong> Register map version 0.2, draft. It can change before the first firmware release.
+  <strong>Note:</strong> Register map version 0.3, draft. It can change before the first firmware release.
 </div>
 
 ## Communication
@@ -40,7 +40,6 @@ This page describes the Modbus RTU registers of the [AMRAIN01](/docs/AMRAIN01/) 
 | 01 | Function code is not supported |
 | 02 | Register does not exist or cannot be written |
 | 03 | Value is out of range. Nothing is changed |
-| 04 | The command failed |
 | 06 | The sensor is busy with another command |
 
 ## Input Registers
@@ -54,14 +53,14 @@ Read with function code 0x04. For normal operation, read registers 0 to 9 about 
 | 0 | `STATUS` | bits |  | Status bits, see below |
 | 1 | `FAULTS` | bits |  | Fault bits, see below |
 | 2 | `HEARTBEAT` | uint16 |  | Goes up by 1 after every second of completed measurement, then wraps to 0 |
-| 3 | `ZONES` | bits |  | Bits 0 to 3: zone 1 to 4 is wet. Bits 4 to 7: zone 1 to 4 is in its clean range now. Bits 8 to 11: zone 1 to 4 is dirty. Bits 12 to 15: zone 1 to 4 is not used |
+| 3 | `ZONES` | bits |  | Bits 0 to 3: zone 1 to 4 is wet. Bits 4 to 7: zone 1 to 4 is clean. Bits 8 to 11: zone 1 to 4 is dirty. Bits 12 to 15: zone 1 to 4 is not used |
 | 4 | `SECONDS_SINCE_DROP` | uint16 | s | Stops at 65534. 65535: no drop since start |
 | 5 | `DROP_RATE` | uint16 | 1/min | Drops per minute, all zones |
 | 6 | `SURFACE_TEMPERATURE` | int16 | 0.01 °C | Temperature of the sensing board |
-| 7 | `HEATER_TARGET` | int16 | 0.01 °C | Temperature that the heater holds now |
+| 7 | `HEATER_TARGET` | int16 | 0.01 °C | Temperature that the heater holds now. Not available when the heater is off |
 | 8 | `HEATER_DUTY` | uint16 | 0.1 % | Heater power, 1000 = always on |
 | 9 | `HEATER_POWER` | uint16 | 0.01 W | Present heater power, calculated from the duty and the nominal power at 12 V |
-| 10–11 | `DROP_COUNT` | uint32 |  | Drops since start |
+| 10–11 | `DROP_COUNT` | uint32 |  | Drops since start. Steps in several zones within 300 ms count as one drop |
 | 12–13 | `UPTIME` | uint32 | s | Time since start |
 | 16 | `ENV_TEMPERATURE` | int16 | 0.01 °C | Air temperature, SHT41 sensor in the housing |
 | 17 | `ENV_HUMIDITY` | uint16 | 0.01 % | Relative humidity, SHT41 sensor in the housing |
@@ -81,10 +80,10 @@ The environmental sensor (SHT41) is inside the housing and is warmed by the elec
 | 0 | RAIN: rain is detected, including the hold time. Unsafe |
 | 1 | WET: water on at least one enabled zone |
 | 2 | HEATER_ON: the heater is working |
-| 3 | DRYING: the surface is being dried after rain |
+| 3 | Reserved, always 0 in the current firmware |
 | 4 | OUTPUT_CLOSED: OUT is connected to GND |
 | 5 | CLEANING: at least one zone is dirty, cleaning is recommended |
-| 6 | NOT_READY: the sensor is starting up. Unsafe |
+| 6 | NOT_READY: the first 10 s after a start or a capacitance fault, or too few zones have a clean range set. Unsafe |
 | 7 | FAULT: at least one bit in FAULTS is set. Unsafe |
 | 8 | SAFE: ready, no fault, no rain, and the output delay is over. Does not depend on the output mode |
 
@@ -100,10 +99,10 @@ A fault changes the state to unsafe.
 |---|---|
 | 0 | Capacitance measurement |
 | 1 | Temperature sensor |
-| 2 | Heater does not warm the surface at all |
+| 2 | Reserved, always 0 in the current firmware |
 | 3 | Over-temperature cut-off is active |
-| 4 | Too few usable zones, see MIN_CLEAN_ZONES |
-| 5 | Configuration is not valid, factory settings are used |
+| 4 | Too few usable zones, because some are dirty or faulty, see MIN_CLEAN_ZONES |
+| 5 | The saved configuration is not valid, factory settings are used |
 
 </div>
 
@@ -120,6 +119,7 @@ A warning does not change the output.
 | 2 | Environmental sensor (SHT41) |
 | 3 | The heater is at its limit and does not reach the set temperature |
 | 4 | The last restart was made by the watchdog |
+| 5 | Rain on fewer zones than RAIN_ZONES. The output does not change, check the surface |
 
 </div>
 
@@ -169,6 +169,7 @@ These values help with tuning and service.
 | 49 | `ZONE2_STATE` | uint16 |  | Zone 2, same |
 | 50 | `ZONE3_STATE` | uint16 |  | Zone 3, same |
 | 51 | `ZONE4_STATE` | uint16 |  | Zone 4, same |
+| 52 | `RAIN_LEVEL` | uint16 |  | 0: no rain, 1: light rain, 2: heavy rain |
 
 </div>
 
@@ -196,8 +197,8 @@ Read with function code 0x03, write with 0x06 or 0x10. A new value works at once
 |---|---|---|---|---|---|
 | 8 | `OUTPUT_MODE` | 0–3 | 0 |  | See [Output logic](#output-logic) |
 | 9 | `OUTPUT_MANUAL` | 0–1 | 0 |  | 0: open, 1: closed. Used only in mode 3. Not saved |
-| 10 | `RAIN_HOLD` | 10–3600 | 300 | s | RAIN stays set for this time after the last drop and after the surface is no longer wet |
-| 11 | `OUTPUT_DELAY` | 0–7200 | 900 | s | Extra time without rain before the state changes from unsafe to safe |
+| 10 | `RAIN_HOLD` | 10–3600 | 300 | s | RAIN stays set until fewer than RAIN_ZONES zones show water or drops for this time |
+| 11 | `OUTPUT_DELAY` | 0–7200 | 900 | s | Extra time after RAIN ends before the state changes to safe |
 
 </div>
 
@@ -207,12 +208,12 @@ Read with function code 0x03, write with 0x06 or 0x10. A new value works at once
 
 |Address|Name|Range|Default|Unit|Description|
 |---|---|---|---|---|---|
-| 12 | `RAIN_DROPS` | 1–100 | 2 |  | Number of drops in the window that sets RAIN. 1 is the fastest |
-| 13 | `RAIN_WINDOW` | 1–600 | 60 | s | Length of the window |
-| 14 | `RAIN_ZONES` | 1–4 | 1 |  | Smallest number of zones with a drop |
+| 12 | `RAIN_DROPS` | 1–100 | 2 |  | Number of drops in `RAIN_WINDOW` needed for RAIN, all zones together |
+| 13 | `RAIN_WINDOW` | 1–600 | 60 | s | Time in which the drops are counted. Also the time above the light rain limit needed for RAIN |
+| 14 | `RAIN_ZONES` | 1–4 | 2 |  | Smallest number of zones that must show rain. Rain on fewer zones does not change the output and sets warning bit 5 |
 | 15 | `ZONE_MASK` | 1–15 | 15 | bits | Bits 0 to 3 enable zone 1 to 4. At least RAIN_ZONES zones |
-| 16 | `THRESHOLD_FINE` | 1–65535 | Factory calibrated | fF | Drop threshold of the fine zones |
-| 17 | `THRESHOLD_COARSE` | 1–65535 | Factory calibrated | fF | Drop threshold of the coarse zones |
+| 16 | `THRESHOLD_FINE` | 1–65535 | 100 | fF | Smallest step that counts as a drop in fine zones 1 and 3 |
+| 17 | `THRESHOLD_COARSE` | 1–65535 | 100 | fF | Smallest step that counts as a drop in coarse zones 2 and 4 |
 
 </div>
 
@@ -222,13 +223,13 @@ Read with function code 0x03, write with 0x06 or 0x10. A new value works at once
 
 |Address|Name|Range|Default|Unit|Description|
 |---|---|---|---|---|---|
-| 24 | `HEATER_MODE` | 0–1 | 1 |  | 0: off, 1: hold the set temperature |
+| 24 | `HEATER_MODE` | 0–1 | 0 |  | 0: off, 1: hold the set temperature |
 | 25 | `HEATER_SETPOINT` | 500–4000 | 2000 | 0.01 °C | Set temperature of the surface |
 | 26 | `HEATER_MAX_DUTY` | 0–900 | 900 | 0.1 % | Limit of the heater power |
-| 27 | `DRYING_ENABLE` | 0–1 | 1 |  | 1: dry the surface after rain |
-| 28 | `DRYING_TEMPERATURE` | 3000–4500 | 4000 | 0.01 °C | Surface temperature while drying |
-| 29 | `DRYING_TIME` | 60–3600 | 600 | s | Longest drying time |
-| 30 | `HEATER_AIR_MARGIN` | 0–1000 | 300 | 0.01 °C | Smallest difference above ENV_TEMPERATURE, against dew. 0: fixed set temperature only |
+| 27 | `DRYING_ENABLE` | 0–1 | 1 |  | Reserved, no effect in the current firmware |
+| 28 | `DRYING_TEMPERATURE` | 3000–4500 | 4000 | 0.01 °C | Reserved, no effect in the current firmware |
+| 29 | `DRYING_TIME` | 60–3600 | 600 | s | Reserved, no effect in the current firmware |
+| 30 | `HEATER_AIR_MARGIN` | 0–1000 | 300 | 0.01 °C | Reserved, no effect in the current firmware |
 
 </div>
 
@@ -253,16 +254,17 @@ Write a command to register 64 `COMMAND`, then read register 65 `COMMAND_RESULT`
 | 0x5A01 | Save all settings |
 | 0x5A02 | Apply registers 0 to 2, after the reply is sent |
 | 0x5A03 | Restart |
-| 0x5A04 | Load factory settings. Registers 0 to 2 change after command 0x5A02 |
+| 0x5A04 | Load factory settings. The clean ranges and rain limits are then not set. Registers 0 to 2 change after command 0x5A02 |
 | 0x5A05 | Set the zero point of the ZONEn_DELTA values. The surface must be clean and dry |
 | 0x5A06 | Self-test |
-| 0x5A07 | Set the clean range of all zones to the present capacitance ± CLEAN_MARGIN. Fails if the surface is wet or its temperature is not stable |
+| 0x5A07 | Set the clean range of all zones to the present capacitance ± CLEAN_MARGIN. The surface must be clean and dry. Fails if a drop was detected in the last 60 s or the capacitance was not steady for 20 s |
+| 0x5A08 | Reset the rain detection: clears rain, the waiting times and the dirty zones, then checks the surface again as after power-on. Settings and the heater do not change |
 
 </div>
 
 ## Advanced Settings
 
-The factory sets these registers. Change them only for tuning or service.
+Change these registers only for setup, tuning or service.
 
 ### Heater controller (PID)
 
@@ -270,9 +272,9 @@ The factory sets these registers. Change them only for tuning or service.
 
 |Address|Name|Range|Default|Unit|Description|
 |---|---|---|---|---|---|
-| 33 | `HEATER_KP` | 0–65535 | Factory calibrated | 0.01 %/°C | Proportional gain |
-| 34 | `HEATER_KI` | 0–65535 | Factory calibrated | 0.001 %/(°C·s) | Integral gain |
-| 35 | `HEATER_KD` | 0–65535 | Factory calibrated | 0.01 %·s/°C | Derivative gain |
+| 33 | `HEATER_KP` | 0–65535 | 2000 | 0.01 %/°C | Proportional gain |
+| 34 | `HEATER_KI` | 0–65535 | 1000 | 0.001 %/(°C·s) | Integral gain |
+| 35 | `HEATER_KD` | 0–65535 | 0 | 0.01 %·s/°C | Derivative gain |
 
 </div>
 
@@ -293,21 +295,38 @@ The factory sets these registers. Change them only for tuning or service.
 
 |Address|Name|Range|Default|Unit|Description|
 |---|---|---|---|---|---|
-| 40 | `ZONE1_CLEAN_MIN` | 0–65535 | Factory calibrated | 0.01 pF | Zone 1, lowest capacitance of a clean, dry surface |
-| 41 | `ZONE1_CLEAN_MAX` | 0–65535 | Factory calibrated | 0.01 pF | Zone 1, highest capacitance of a clean, dry surface |
-| 42 | `ZONE2_CLEAN_MIN` | 0–65535 | Factory calibrated | 0.01 pF | Zone 2, lowest capacitance of a clean, dry surface |
-| 43 | `ZONE2_CLEAN_MAX` | 0–65535 | Factory calibrated | 0.01 pF | Zone 2, highest capacitance of a clean, dry surface |
-| 44 | `ZONE3_CLEAN_MIN` | 0–65535 | Factory calibrated | 0.01 pF | Zone 3, lowest capacitance of a clean, dry surface |
-| 45 | `ZONE3_CLEAN_MAX` | 0–65535 | Factory calibrated | 0.01 pF | Zone 3, highest capacitance of a clean, dry surface |
-| 46 | `ZONE4_CLEAN_MIN` | 0–65535 | Factory calibrated | 0.01 pF | Zone 4, lowest capacitance of a clean, dry surface |
-| 47 | `ZONE4_CLEAN_MAX` | 0–65535 | Factory calibrated | 0.01 pF | Zone 4, highest capacitance of a clean, dry surface |
-| 48 | `CLEAN_TIME` | 60–43200 | 1800 | s | Time out of the clean range without rain after which a zone is dirty |
-| 49 | `CLEAN_MARGIN` | 1–10000 | Factory calibrated | 0.01 pF | Used by command 0x5A07 |
-| 50 | `MIN_CLEAN_ZONES` | 1–4 | 2 |  | Smallest number of usable zones. With fewer zones the sensor reports a fault |
+| 40 | `ZONE1_CLEAN_MIN` | 0–65535 | 0 | 0.01 pF | Zone 1, lowest capacitance of a clean, dry surface |
+| 41 | `ZONE1_CLEAN_MAX` | 0–65535 | 65535 | 0.01 pF | Zone 1, highest capacitance of a clean, dry surface |
+| 42 | `ZONE2_CLEAN_MIN` | 0–65535 | 0 | 0.01 pF | Zone 2, lowest capacitance of a clean, dry surface |
+| 43 | `ZONE2_CLEAN_MAX` | 0–65535 | 65535 | 0.01 pF | Zone 2, highest capacitance of a clean, dry surface |
+| 44 | `ZONE3_CLEAN_MIN` | 0–65535 | 0 | 0.01 pF | Zone 3, lowest capacitance of a clean, dry surface |
+| 45 | `ZONE3_CLEAN_MAX` | 0–65535 | 65535 | 0.01 pF | Zone 3, highest capacitance of a clean, dry surface |
+| 46 | `ZONE4_CLEAN_MIN` | 0–65535 | 0 | 0.01 pF | Zone 4, lowest capacitance of a clean, dry surface |
+| 47 | `ZONE4_CLEAN_MAX` | 0–65535 | 65535 | 0.01 pF | Zone 4, highest capacitance of a clean, dry surface |
+| 48 | `CLEAN_TIME` | 60–43200 | 1800 | s | Time out of the clean range after which a zone is dirty or faulty |
+| 49 | `CLEAN_MARGIN` | 1–10000 | 100 | 0.01 pF | Used by command 0x5A07 |
+| 50 | `MIN_CLEAN_ZONES` | 1–4 | 2 |  | Smallest number of zones that must have a clean range and be usable |
 
 </div>
 
-The integral part of the controller is limited, and `HEATER_MAX_DUTY` limits the output. The hardware over-temperature cut-off works independently of these settings.
+### Rain bands of the zones
+
+<div class="table-container" markdown="1">
+
+|Address|Name|Range|Default|Unit|Description|
+|---|---|---|---|---|---|
+| 52 | `ZONE1_LIGHT_RAIN` | 0–65535 | 65535 | 0.01 pF | Zone 1, light rain limit. 65535: not set |
+| 53 | `ZONE1_HEAVY_RAIN` | 0–65535 | 65535 | 0.01 pF | Zone 1, heavy rain limit. 65535: not set |
+| 54 | `ZONE2_LIGHT_RAIN` | 0–65535 | 65535 | 0.01 pF | Zone 2, light rain limit. 65535: not set |
+| 55 | `ZONE2_HEAVY_RAIN` | 0–65535 | 65535 | 0.01 pF | Zone 2, heavy rain limit. 65535: not set |
+| 56 | `ZONE3_LIGHT_RAIN` | 0–65535 | 65535 | 0.01 pF | Zone 3, light rain limit. 65535: not set |
+| 57 | `ZONE3_HEAVY_RAIN` | 0–65535 | 65535 | 0.01 pF | Zone 3, heavy rain limit. 65535: not set |
+| 58 | `ZONE4_LIGHT_RAIN` | 0–65535 | 65535 | 0.01 pF | Zone 4, light rain limit. 65535: not set |
+| 59 | `ZONE4_HEAVY_RAIN` | 0–65535 | 65535 | 0.01 pF | Zone 4, heavy rain limit. 65535: not set |
+
+</div>
+
+The integral part of the controller is limited, and `HEATER_MAX_DUTY` limits the output. Above 60 °C the firmware switches the heater off and reports a fault.
 
 ### How the clean range works
 
@@ -317,29 +336,44 @@ Every zone has its own range, because the four zones do not have the same capaci
 
 |ZONEn_STATE|Meaning|
 |---|---|
-| 0 | Not evaluated yet |
+| 0 | Not evaluated yet, or the clean range is not set |
 | 1 | Clean |
 | 2 | Wet |
-| 3 | Dirty: above the clean range on a dry surface |
+| 3 | Dirty: above the clean range for `CLEAN_TIME` |
 | 4 | Below the clean range: electrode or connection fault |
 | 5 | Not used, see ZONE_MASK |
 
 </div>
 
- * The range is checked only when there is no rain and the surface is at its set temperature. Rain is therefore not reported as dirt.
- * A zone that stays out of the range for `CLEAN_TIME` is dirty or faulty. It is not used for rain detection, and the other zones keep working. This is a warning, the output does not change.
- * With fewer usable zones than `MIN_CLEAN_ZONES` or `RAIN_ZONES`, the sensor reports a fault and the state is unsafe.
- * A zone that returns to the range is used again.
+The clean ranges are not set in the factory settings (0 to 65535). Until at least `MIN_CLEAN_ZONES` zones, and at least `RAIN_ZONES` zones, have a clean range, the sensor is not ready and never reports safe.
+
+ * A zone is wet when it is above its clean range, or clearly above its dry baseline.
+ * A zone that stays above its clean range for `CLEAN_TIME` is dirty, but only if no drop falls on it and not more than one zone is above its light rain limit. When more zones are high, the sensor treats it as water.
+ * A zone that stays below its clean range for `CLEAN_TIME` is faulty.
+ * The time counts only when the heater is off or the surface is within 2 °C of the set temperature.
+ * A dirty or faulty zone is not used for rain detection, and the other zones keep working. This is a warning. When fewer than `MIN_CLEAN_ZONES` or `RAIN_ZONES` zones are left, the sensor reports a fault and the state is unsafe.
+ * A zone that returns to its range is used again.
  * The zero point of `ZONEn_DELTA` follows slow changes, but never leaves the clean range. Slowly growing dirt is therefore not learned as clean.
 
-The minimum must be lower than the maximum. Write both registers of a zone in one message with function code 0x10. After cleaning or service, command 0x5A07 sets all ranges at once.
+The minimum must be lower than the maximum. Write both registers of a zone in one message with function code 0x10. Command 0x5A07 sets the ranges of all enabled zones at once.
+
+### How the rain limits work
+
+`ZONEn_LIGHT_RAIN` and `ZONEn_HEAVY_RAIN` are limits of `ZONEn_CAPACITANCE` for a wet surface:
+
+ * A zone above its light rain limit for `RAIN_WINDOW` is a sign of rain, even without separate drops. If this limit is not set, or is below the clean range, the upper end of the clean range is used.
+ * A zone above its heavy rain limit for 2 s is a sign of heavy rain. With RAIN set, `RAIN_LEVEL` is then 2. If this limit is not set, heavy rain is not reported.
+
+RAIN is set only when at least `RAIN_ZONES` zones show rain, see [Rain detection](/docs/AMRAIN01/#rain-detection). When only two zones or fewer are usable, one zone is enough.
+
+The light rain limit must not be higher than the heavy rain limit, so write both registers of a zone in one message with function code 0x10. Command 0x5A07 does not change the rain limits.
 
 ## Output Logic
 
 The sensor has two output states:
 
  * **Safe:** no rain, the sensor is ready and there is no fault.
- * **Unsafe:** rain, starting up or a fault.
+ * **Unsafe:** rain, the delay after rain, starting up, a fault, or no clean range set.
 
 `OUTPUT_MODE` sets how the open-drain output shows them. Closed means that OUT is connected to GND.
 
@@ -354,7 +388,7 @@ The sensor has two output states:
 
 </div>
 
-The state changes to unsafe as soon as RAIN is set. It returns to safe after `RAIN_HOLD` and `OUTPUT_DELAY`. After a start without rain or a fault, it is safe as soon as the sensor is ready.
+The state changes to unsafe as soon as RAIN is set. RAIN ends when fewer than `RAIN_ZONES` zones show water or drops for `RAIN_HOLD`, and the state is safe after another `OUTPUT_DELAY`. After a start on a dry surface it is safe as soon as the sensor is ready, approx. 10 s. If at least `RAIN_ZONES` zones are above their clean range at that moment, the sensor reports rain.
 
 <div class="notification is-warning is-light">
   <strong>Warning:</strong> Only mode 0 is fail-safe. A broken wire or a loss of power looks the same as unsafe, so the roof can close. In mode 1 a broken wire or a loss of power looks the same as safe. Mode 3 ignores rain and is only for testing the wiring.
