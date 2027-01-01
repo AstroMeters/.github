@@ -120,7 +120,7 @@ It was a good evening for it. The clouds started at around 6 km, dropped to 3.5 
     loading="lazy"
   />
   <figcaption class="has-text-grey is-size-7 mt-2">
-    Time-height plot for 1 January 2027. White dots mark the cloud base, pink dots a second layer.
+    Time-height plot for 1 January 2027. White dots mark the cloud base, pink dots a second layer. Short gaps are interpolated.
   </figcaption>
 </figure>
 
