@@ -48,17 +48,7 @@ The operator switched the laser off over Christmas and turned it back on on 28 D
 
 I will be very glad if you join the petition. And until this is resolved, I tried to get at least something useful out of the beam.
 
-<video
-  controls
-  muted
-  loop
-  playsinline
-  preload="metadata"
-  poster="/images/blog/2026-12-31-prague-ceilometer/timelapse-poster.webp"
-  style="display: block; width: 100%; height: auto; border-radius: 6px; margin: 1.5rem 0;"
->
-  <source src="/images/blog/2026-12-31-prague-ceilometer/timelapse.mp4" type="video/mp4" />
-</video>
+{% include youtube.html video="vNjvfjmZwRI" %}
 
 ## Prague got a ceilometer
 
