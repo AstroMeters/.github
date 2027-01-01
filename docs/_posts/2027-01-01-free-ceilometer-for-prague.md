@@ -94,6 +94,50 @@ I calculated the path of the beam only from the coordinates of the camera and th
   </figcaption>
 </figure>
 
+## Update: the next evening, up to 9 km
+
+On New Year's Eve the beam left the picture at about 6 km. So on 1 January I swapped the lens for a 1.9 mm fisheye lens and repeated the measurement. This time I could follow the beam up to 9 km, from 17:00 until the laser went off at 23:56 CET.
+
+<figure>
+  <img
+    src="/images/blog/2026-12-31-prague-ceilometer/two-layers-fisheye-2027-01-01.webp"
+    alt="Fisheye view of Prague at night with the laser beam and two cloud layers, at 3140 m and 6000 m"
+    style="width: 100%; height: auto; border-radius: 6px;"
+    loading="lazy"
+  />
+  <figcaption class="has-text-grey is-size-7 mt-2">
+    18:45 CET. The beam passes through a thin cloud at about 3.1 km and lights up a second layer at 6 km.
+  </figcaption>
+</figure>
+
+It was a good evening for it. The clouds started at around 6 km, dropped to 3.5 km, rose again, and then a low layer came in. By 22:30 its base was below 500 m. Around 23:30 the low cloud opened for a few minutes and the beam reached 6 km again.
+
+<figure>
+  <img
+    src="/images/blog/2026-12-31-prague-ceilometer/time-height-plot-2027-01-01.webp"
+    alt="Time-height plot of the laser beam on 1 January 2027, with the cloud base falling from above 6 km to below 500 m"
+    style="width: 100%; height: auto;"
+    loading="lazy"
+  />
+  <figcaption class="has-text-grey is-size-7 mt-2">
+    Time-height plot for 1 January 2027. White dots mark the cloud base, pink dots a second layer.
+  </figcaption>
+</figure>
+
+A new lens needs a new calibration, and the sky was cloudy for most of the evening. Luckily, a few gaps stayed open at dusk. Sixteen stars, including Vega, Deneb and Altair, were enough. The typical deviation was 0.6 pixels.
+
+<figure>
+  <img
+    src="/images/blog/2026-12-31-prague-ceilometer/star-calibration-fisheye-2027-01-01.webp"
+    alt="Fisheye calibration image at dusk with circled stars, an azimuth and elevation grid, and the calculated path of the laser beam"
+    style="width: 100%; height: auto;"
+    loading="lazy"
+  />
+  <figcaption class="has-text-grey is-size-7 mt-2">
+    Calibration of the fisheye lens at dusk. The bright spot of the laser on the cloud lies exactly on the calculated path of the beam.
+  </figcaption>
+</figure>
+
 ## I would rather not have it
 
 The measurement worked out nicely and I had fun with it. But the height of the clouds can also be measured by an instrument that does not light up the sky over the whole city. For a darker sky over Prague, I would gladly give this free ceilometer back.
